@@ -12,4 +12,4 @@ Is `CAPTURE.Vectorizer` deployed? Written by `.apk.scripts/smoke.py` from the mo
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/CAPTURE/CAPTURE.Vectorizer`
 
-<!-- smoke:sig 2718b9a1a6a4 since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig a6f9f9c9e4a0 since 2026-10-30 12:51 EDT -->

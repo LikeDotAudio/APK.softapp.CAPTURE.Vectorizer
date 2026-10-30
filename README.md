@@ -31,7 +31,7 @@ Three tracers, one per tier, all **copied from the Scanalyzer**. Only `svg_vecto
   pip install --user vtracer
   python3 svg_vectorizer.py <TARGET_DIR>
   ```
-  There is no default directory; without an argument it exits with its usage line. It needs `vtracer` importable — on 2026-10-30 this machine did not have it, so the script stops at `import vtracer`.
+  There is no default directory; without an argument it exits with its usage line. A missing target exits 1, as does a batch where any trace failed. It needs `vtracer` importable — on 2026-10-30 this machine did not have it, so the script stops at `import vtracer`.
 * **Run the Rust tracer**: from `graphics_suite_rs`, `cargo run -- to-svg --image <image> [--threshold 128] [--output out.svg]`, or `cargo run -- serve` (default `127.0.0.1:26303`) and `POST /api/to-svg`.
 * **Tests**: the unit tests in `vectorizer.rs` run in the Scanalyzer crate (`cd graphics_suite_rs && cargo test vectorizer`); none run from this folder.
 * **Remote Repository**: `https://github.com/LikeDotAudio/APK.softapp.CAPTURE.Vectorizer.git`

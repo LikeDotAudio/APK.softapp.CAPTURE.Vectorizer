@@ -17,7 +17,7 @@ Three tracers, one per tier, all **copied from the Scanalyzer**. Only `svg_vecto
 | File here | Original (paths under `PODS/POD.THIN/Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/`) | What it does |
 |---|---|---|
 | `svg_vectorizer.py` | `PROCESSORS.sidecar_tools/svg_vectorizer.py` — identical | Batch CLI, stage 3 of the folder scan: walks a directory for `.jpg .jpeg .png .bmp .webp .tif .tiff`, writes `<image>.svg` beside each with **vtracer** (colour, stacked, spline; `filter_speckle=4`, `color_precision=6`, tuned for scanned engineering drawings). Skips an existing non-empty `.svg` — delete it to force a retrace. |
-| `vectorizer.rs` | `graphics_suite_rs/src/vectorizer.rs` — identical | `VectorizerEngine::convert_to_svg(img, threshold)`: luminance threshold, flood-fill of each dark region, and **one rectangle per region** (its bounding box) filled with the seed pixel's grey. Called by `graphics_suite_rs` for `to-svg` on the CLI and `POST /api/to-svg` on its server. |
+| `vectorizer.rs` | `graphics_suite_rs/src/vectorizer.rs` — identical | `VectorizerEngine::convert_to_svg(img, threshold)`: luminance threshold, flood-fill of each 4-connected dark region (≤4 px dropped as speckle), then a pixel-edge boundary trace (`trace_boundary`): outline and holes become closed sub-paths of one `<path fill-rule="evenodd">` in the seed pixel's grey — the region's exact stair-step shape, collinear runs merged. Unit tests: `cargo test vectorizer` in `graphics_suite_rs`. Called by `graphics_suite_rs` for `to-svg` on the CLI and `POST /api/to-svg` on its server. |
 | `svgConverter.ts` | `Web_Front/src/svgConverter.ts` — **older copy**: the original now imports `escapeHTML` from `./lib/html`, this one defines it locally | Browser `convertImageToSVG(fileItem, container, preset?)`: traces in the page with `imagetracerjs` using `KNOBS_HIGH_DETAIL_PRESET` (48 colours, `ltres`/`qtres` 0.1), then reports width, height, viewBox, path/polygon/rect/circle counts, palette and size ratio. Imports `./types`, `./tree`, `./ocr`, `./imageAnalyzer`, which are not here. |
 
 ---
@@ -31,7 +31,7 @@ Three tracers, one per tier, all **copied from the Scanalyzer**. Only `svg_vecto
   ```
   There is no default directory; without an argument it exits with its usage line. It needs `vtracer` importable — on 2026-10-30 this machine did not have it, so the script stops at `import vtracer`.
 * **Run the Rust tracer**: from `graphics_suite_rs`, `cargo run -- to-svg --image <image> [--threshold 128] [--output out.svg]`, or `cargo run -- serve` (default `127.0.0.1:26303`) and `POST /api/to-svg`.
-* **Tests**: none here.
+* **Tests**: the unit tests in `vectorizer.rs` run in the Scanalyzer crate (`cd graphics_suite_rs && cargo test vectorizer`); none run from this folder.
 * **Remote Repository**: `https://github.com/LikeDotAudio/APK.softapp.CAPTURE.Vectorizer.git`
 * **MQTT**: the manifest names `APK.audio/Gui/Display/SCANALIZER_Extractor_Vectorizer` as its display topic; no code in this repository publishes or subscribes.
 
@@ -49,7 +49,7 @@ What the code actually does, in the ecosystem's vocabulary (`Documentation/🏛P
 ---
 
 ## ⚠️ Known gaps
-* `vectorizer.rs` says it traces contours; it emits bounding-box rectangles, so its SVG is a block map of dark regions, not a line drawing.
+* `vectorizer.rs` traces exact pixel outlines, not smoothed curves; for splines use `svg_vectorizer.py` (vtracer).
 * The files are copies; `svgConverter.ts` has already drifted from its original.
 
 ## 🛣 Plans

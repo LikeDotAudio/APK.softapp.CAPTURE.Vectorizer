@@ -13,7 +13,7 @@ The principles this code keeps, each pointed at the line that keeps it. Ecosyste
 | 5 | **Keep going on a bad file.** A failed trace returns `"error: …"`, is counted, and the batch continues. | `svg_vectorizer.py:54`, `:56` |
 | 6 | **Tuned numbers are labelled as tuned.** The vtracer parameters are one set chosen for scanned drawings. | `svg_vectorizer.py:16`, `:43` |
 | 7 | **Speckle is a stated threshold.** Regions of ≤4 pixels are dropped by a named constant. | `vectorizer.rs:17` `MIN_REGION_PIXELS` |
-| 8 | **A file name is the user's text.** Every `fileItem.name` reaching `innerHTML` goes through `escapeHTML`; Scanalyzer's `Web_Front/test/filename-escaped.test.mjs` holds its copy to that. | `svgConverter.ts:113`, `:129`, `:143` |
+| 8 | **A file name is the user's text.** Every `fileItem.name` reaching `innerHTML` goes through `escapeHTML`; Scanalyzer's `Web_Front/test/filename-escaped.test.mjs` holds its copy to that. | `svgConverter.ts:114`, `:130`, `:144` |
 | 9 | **A run that did nothing is not a success.** A missing target exits 1, and so does a batch with any failed trace. | `svg_vectorizer.py` `run_batch_svg_conversion` return, `sys.exit` |
 
 ## Where the code still falls short

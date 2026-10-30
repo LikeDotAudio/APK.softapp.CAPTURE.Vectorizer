@@ -14,13 +14,13 @@
 ---
 
 ## ⚙️ Repository Overview
-Three tracers, one per tier, all **copied from the Scanalyzer**. Only `svg_vectorizer.py` runs from this folder; the other two need the crate or the web app they were copied out of.
+Three tracers, one per tier, all **copied from the Scanalyzer**. Only `svg_vectorizer.py` runs from this folder; the other two need the crate or the web app they were copied out of. `SCANALYZER.Like.audio/01_CAPTURES/sync_copies.py --check` (run by the root `scanalyzer.yml`) fails on any drift from the Scanalyzer originals; `--write` copies them over.
 
 | File here | Original (paths under `PODS/POD.THIN/Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/`) | What it does |
 |---|---|---|
 | `svg_vectorizer.py` | `PROCESSORS.sidecar_tools/svg_vectorizer.py` — identical | Batch CLI, stage 3 of the folder scan: walks a directory for `.jpg .jpeg .png .bmp .webp .tif .tiff`, writes `<image>.svg` beside each with **vtracer** (colour, stacked, spline; `filter_speckle=4`, `color_precision=6`, tuned for scanned engineering drawings). Skips an existing non-empty `.svg` — delete it to force a retrace. |
 | `vectorizer.rs` | `graphics_suite_rs/src/vectorizer.rs` — identical | `VectorizerEngine::convert_to_svg(img, threshold)`: luminance threshold, flood-fill of each 4-connected dark region (≤4 px dropped as speckle), then a pixel-edge boundary trace (`trace_boundary`): outline and holes become closed sub-paths of one `<path fill-rule="evenodd">` in the seed pixel's grey — the region's exact stair-step shape, collinear runs merged. Unit tests: `cargo test vectorizer` in `graphics_suite_rs`. Called by `graphics_suite_rs` for `to-svg` on the CLI and `POST /api/to-svg` on its server. |
-| `svgConverter.ts` | `Web_Front/src/svgConverter.ts` — **older copy**: the original now imports `escapeHTML` from `./lib/html`, this one defines it locally | Browser `convertImageToSVG(fileItem, container, preset?)`: traces in the page with `imagetracerjs` using `KNOBS_HIGH_DETAIL_PRESET` (48 colours, `ltres`/`qtres` 0.1), then reports width, height, viewBox, path/polygon/rect/circle counts, palette and size ratio. Imports `./types`, `./tree`, `./ocr`, `./imageAnalyzer`, which are not here. |
+| `svgConverter.ts` | `Web_Front/src/svgConverter.ts` — identical | Browser `convertImageToSVG(fileItem, container, preset?)`: traces in the page with `imagetracerjs` using `KNOBS_HIGH_DETAIL_PRESET` (48 colours, `ltres`/`qtres` 0.1), then reports width, height, viewBox, path/polygon/rect/circle counts, palette and size ratio. Imports `./types`, `./tree`, `./ocr`, `./imageAnalyzer`, which are not here. |
 
 ---
 

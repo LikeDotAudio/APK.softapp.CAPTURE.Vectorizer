@@ -10,7 +10,7 @@ How to use it and how it works inside. Three tracers, one per tier, each a copy 
 |---|---|---|
 | `vectorizer.rs` | `graphics_suite_rs/src/vectorizer.rs` (identical) | `VectorizerEngine::convert_to_svg(img, threshold)` |
 | `svg_vectorizer.py` | `PROCESSORS.sidecar_tools/svg_vectorizer.py` (identical); runs from here too | `run_batch_svg_conversion(dir)` |
-| `svgConverter.ts` | `Web_Front/src/svgConverter.ts` (that copy imports `escapeHTML` from `./lib/html`) | `convertImageToSVG(fileItem, container, preset?)` |
+| `svgConverter.ts` | `Web_Front/src/svgConverter.ts` (identical) | `convertImageToSVG(fileItem, container, preset?)` |
 | `display.json` | OS app walker | topic `APK.audio/Gui/Display/SCANALIZER_Extractor_Vectorizer`, no `app` key |
 
 ## Rust tracer (`vectorizer.rs`)

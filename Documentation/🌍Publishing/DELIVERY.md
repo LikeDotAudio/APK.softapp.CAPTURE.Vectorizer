@@ -17,3 +17,6 @@ Repository: `https://github.com/LikeDotAudio/APK.softapp.CAPTURE.Vectorizer`
 - **Pointers are checked** — `tests/check_pointers.py` (no network) asserts every README "Where the code is" link resolves, that Worker-GRAPHICS_SUITE's `OPS` still maps `vectorize` → `CAPTURE.Vectorizer` and still uses the documented `…/outgoing/job` / `…/incoming/result` topics, and that `display.json` is a route-only pointer. The same-`job_id` round trip is the worker's own Rust test (`graphics_suite_rs/SRC/src/lib.rs`, job `v1`). Verified: `python3 tests/check_pointers.py` → PASS.
 - **End state decided** — kept as a launcher alias (reversible; not archived), recorded in README and ARCHITECTURE "End state"; the Scanalyzer `01_CAPTURES` symlink is named there as Scanalyzer's to drop (handoff filed to SCANALYZER.Like.audio).
 - **No inbound symlink** (final round) — SCANALYZER.Like.audio removed `01_CAPTURES/CAPTURE.Vectorizer` (handoff done, SCANALYZER 1dc4f43); README/ARCHITECTURE no longer mention it and nothing outside this repo depends on its path.
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.

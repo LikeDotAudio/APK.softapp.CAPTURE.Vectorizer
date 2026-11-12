@@ -7,7 +7,7 @@ There is nothing to build or run here. The functions this repository used to cop
 |---|---|---|
 | `vectorizer.rs` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/vectorizer.rs`](../../../../SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/vectorizer.rs) | compiled into `apkaudio_graphics_suite` (`cargo build` / `cargo test` in `graphics_suite_rs`; server default `127.0.0.1:26303`) |
 | `svg_vectorizer.py` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/PROCESSORS.sidecar_tools/svg_vectorizer.py`](../../../../SCANALYZER_SUITE/SCANALYZER.Like.audio/PROCESSORS.sidecar_tools/svg_vectorizer.py) | run as a batch CLI from `PROCESSORS.sidecar_tools/` |
-| `svgConverter.ts` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/svgConverter.ts`](../../../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/svgConverter.ts) | bundled into the Scanalyzer web app (`npm run build` in `Web_Front`) |
+| `svgConverter.ts` | `SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/svgConverter.ts` | retired — deleted with the legacy Web_Front shell (SCANALYZER.Like.audio 5532d3c; OCR lives in SPOG) |
 
 ## Files
 | File | What it is |

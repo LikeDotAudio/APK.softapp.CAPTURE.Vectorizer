@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — CAPTURE.Vectorizer |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.CAPTURE.Vectorizer — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — CAPTURE.Vectorizer |
 <!-- /wiki:index -->

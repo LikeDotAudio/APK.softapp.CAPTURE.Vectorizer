@@ -2,6 +2,8 @@
 
 > 🔍 **SVG Vectorizer Extractor** — retired to a pointer. The code this repository used to carry lives, and is built, in **Scanalyzer.Like.audio**; there is no second copy here any more.
 
+📖 **Read more:** [Manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md) · [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md) · [Character](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md) · [Development ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
+
 📚 **Wiki:** [Documentation/README.md](Documentation/README.md) — [principles](Documentation/%F0%9F%8F%9BPhilosophy/PRINCIPLES.md), [architecture](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/ARCHITECTURE.md), [delivery](Documentation/%F0%9F%8C%8DPublishing/DELIVERY.md).
 
 ---
@@ -11,9 +13,11 @@ Until 2026-10-30 this repository held byte-identical copies of Scanalyzer source
 
 | Was here | Lives at | How it runs |
 |---|---|---|
-| `vectorizer.rs` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/vectorizer.rs`](../../SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/vectorizer.rs) | compiled into `apkaudio_graphics_suite` (`cargo build` / `cargo test` in `graphics_suite_rs`; server default `127.0.0.1:26303`) |
+| `vectorizer.rs` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/vectorizer.rs`](../../SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/vectorizer.rs) | compiled into `apkaudio_graphics_suite` (`cargo build` / `cargo test` in `graphics_suite_rs`; server default `127.0.0.1:26303`) |
 | `svg_vectorizer.py` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/PROCESSORS.sidecar_tools/svg_vectorizer.py`](../../SCANALYZER_SUITE/SCANALYZER.Like.audio/PROCESSORS.sidecar_tools/svg_vectorizer.py) | run as a batch CLI from `PROCESSORS.sidecar_tools/` |
-| `svgConverter.ts` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/svgConverter.ts`](../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/svgConverter.ts) | bundled into the Scanalyzer web app (`npm run build` in `Web_Front`) |
+| `svgConverter.ts` | retired: deleted from Web_Front by SCANALYZER `5532d3c` (2026-11-01) | not built any more |
+
+> **Today:** the Scanalyzer web app has no control that runs this tool. Use the command line or the server in `graphics_suite_rs` (see the [Manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md)).
 
 ### What is still here
 | File | What it is |
